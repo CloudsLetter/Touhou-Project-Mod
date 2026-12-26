@@ -262,6 +262,23 @@ namespace Touhou_Project_Mod_UI.Models
                 new CodePatch(0x068BAF, "90909090909090"),
                 new CodePatch(0x068BBE, "9090909090909090")));
 
+        /// <summary>TH06 新典 v1.0.8（timeStamp 1797414353 / textSize 3403264）</summary>
+        public static readonly GameProfile KoumakyouNcV108 = new(
+            "th06nc-v1.0.8", new[] { "th06nc" }, "/Img/Th06nc.png",
+            "TH06 新典 v1.0.8（timeStamp 1797414353 / textSize 3403264）",
+            Globals.KoumakyouNcStatus,
+            new FeaturePatch(HackFeature.Invincible,
+                new CodePatch(0x0866D0, "31C0C3"),  // xor eax,eax; ret —— 玩家判定框碰撞（子弹/敌机命中）恒返回 0
+                new CodePatch(0x086910, "31C0C3")), // xor eax,eax; ret —— 玩家激光判定框碰撞恒返回 0
+            new FeaturePatch(HackFeature.LockPlayer,
+                new CodePatch(0x084C00, "9090")),   // NOP 掉残机写入前的 dec al
+            new FeaturePatch(HackFeature.LockBomb,
+                new CodePatch(0x08490C, "9090")),   // NOP 掉雷数写入前的 dec cl
+            new FeaturePatch(HackFeature.MaxPower,
+                new CodePatch(0x048F318, "8000"),                       // CurrentPower = 128
+                new CodePatch(0x084A46, "90909090909090"),              // NOP 掉受击后 power 写入
+                new CodePatch(0x084A55, "9090909090909090")));          // NOP 掉下限钳制写入
+
         #endregion
     }
 }

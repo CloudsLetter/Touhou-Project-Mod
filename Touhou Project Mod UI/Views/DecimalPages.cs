@@ -66,7 +66,7 @@ namespace Touhou_Project_Mod_UI.Views
 
     public class KoumakyouNc : TouhouHackPage
     {
-        public KoumakyouNc() : base(TouhouHackProfiles.KoumakyouNc)
+        public KoumakyouNc() : base(TouhouHackProfiles.KoumakyouNc, TouhouHackProfiles.KoumakyouNcV108)
         {
         }
     }
